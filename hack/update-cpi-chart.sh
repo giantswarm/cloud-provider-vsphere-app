@@ -44,9 +44,10 @@ sed -i '1s/^/{{- if not .Values.kamaji.enabled -}}\n/' "$chart_dir/templates/dae
 echo '{{- end }}' >> "$chart_dir/templates/daemonset.yaml"
 
 # we need to reset the version field in Chart.yaml to match the
-# latest release of this repo. So we fetch it with jq and then
+# latest release of this repo. So we read the highest release tag and then
 # inject it back into the Chart.yaml to avoid the upstream change and let build suite update it.
-LATEST_VERSION=$(curl -s https://api.github.com/repos/giantswarm/cloud-provider-vsphere-app/releases/latest | jq -r .name)
+# git ls-remote has no API rate limit, unlike an unauthenticated call to api.github.com.
+LATEST_VERSION=$(git ls-remote --tags --refs https://github.com/giantswarm/cloud-provider-vsphere-app.git 'v*' | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
 # remove leading 'v' if present
 LATEST_VERSION="${LATEST_VERSION#v}"
 # replace version in Chart.yaml

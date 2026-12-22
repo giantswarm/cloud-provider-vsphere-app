@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update architect to v10.18.0 (giantswarm/cloud-provider-vsphere-app#420)
 - Update architect to v10.19.0 (giantswarm/cloud-provider-vsphere-app#423)
 
+### Fixed
+
+- Read the latest release version in `hack/update-cpi-chart.sh` from the Git tags, as an unauthenticated GitHub API call can be rate-limited and write `version: null` into `Chart.yaml`.
+
 ## [2.6.0] - 2026-11-11
 
 ### Fixed
